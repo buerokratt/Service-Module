@@ -31,9 +31,17 @@ check_cookie_info_response:
 
 check_user_authority:
   switch:
-    - condition: ${res.response.body.authorities.includes("ROLE_ADMINISTRATOR") || res.response.body.authorities.includes("ROLE_SERVICE_MANAGER")}
+    - condition: ${res.response.body.JWTUpdateRequired === true}
+      next: return_refresh_required
+    - condition: ${Array.isArray(res.response.body.authorities) && (res.response.body.authorities.includes("ROLE_ADMINISTRATOR") || res.response.body.authorities.includes("ROLE_SERVICE_MANAGER"))}
       next: return_authorized
   next: return_forbidden
+
+return_refresh_required:
+  status: 401
+  return:
+    code: REFRESH
+  next: end
 
 return_authorized:
   return: ${res.response.body}

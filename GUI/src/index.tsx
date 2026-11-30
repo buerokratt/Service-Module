@@ -10,6 +10,7 @@ import apiDev from './services/api-dev';
 import apiDevV2 from './services/api-dev-v2';
 import apigeneric from './services/apigeneric';
 import auth from './services/auth';
+import AxiosInterceptor from './services/AxiosInterceptor';
 
 const defaultQueryFn: QueryFunction | undefined = async ({ queryKey }) => {
   if (import.meta.env.REACT_APP_LOCAL === 'true') {
@@ -60,7 +61,9 @@ const root = createRoot(document.getElementById('root')!);
 root.render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
-      <App />
+      <AxiosInterceptor>
+        <App />
+      </AxiosInterceptor>
     </QueryClientProvider>
   </React.StrictMode>,
 );
