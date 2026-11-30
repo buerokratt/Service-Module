@@ -1,6 +1,4 @@
-import axios, { AxiosError } from 'axios';
-
-import { redirectToLoginIfUnauthorized } from './handle-unauthorized';
+import axios from 'axios';
 
 const instance = axios.create({
   baseURL: import.meta.env.REACT_APP_AUTH_BASE_URL,
@@ -12,14 +10,5 @@ const instance = axios.create({
   withCredentials: true,
 });
 
-instance.interceptors.response.use(
-  (response) => {
-    return response;
-  },
-  (error: AxiosError) => {
-    redirectToLoginIfUnauthorized(error);
-    return Promise.reject(new Error(error.message));
-  },
-);
 
 export default instance;

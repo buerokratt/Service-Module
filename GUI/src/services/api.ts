@@ -1,6 +1,4 @@
-import axios, { AxiosError, AxiosRequestConfig } from 'axios';
-
-import { redirectToLoginIfUnauthorized } from './handle-unauthorized';
+import axios, { AxiosRequestConfig } from 'axios';
 
 const defaultConfig = {
   baseURL: import.meta.env.REACT_APP_BASE_API_PATH,
@@ -26,14 +24,5 @@ export const createApiInstance = (additionalHeaders?: Record<string, string>) =>
   return axios.create(config);
 };
 
-instance.interceptors.response.use(
-  (response) => {
-    return response;
-  },
-  (error: AxiosError) => {
-    redirectToLoginIfUnauthorized(error);
-    return Promise.reject(new Error(error.message));
-  },
-);
 
 export default instance;
