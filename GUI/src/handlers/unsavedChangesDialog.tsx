@@ -16,7 +16,7 @@ export default function UnsavedChangesDialog() {
   const goToNextLocation = () => {
     const nextLocation = proceedNavigation();
     if (nextLocation) {
-      navigate(nextLocation, { replace: true });
+      void navigate(nextLocation, { replace: true });
       useServiceStore.getState().resetState();
     }
   };

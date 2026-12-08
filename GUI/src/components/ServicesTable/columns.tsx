@@ -27,7 +27,7 @@ interface GetColumnsConfig {
 
 const openService = (navigate: NavigateFunction, service: Service) => {
   useServiceListStore.getState().setSelectedService(service);
-  navigate(ROUTES.replaceWithId(ROUTES.EDITSERVICE_ROUTE, service.serviceId));
+  void navigate(ROUTES.replaceWithId(ROUTES.EDITSERVICE_ROUTE, service.serviceId));
 };
 
 export const getColumns = ({

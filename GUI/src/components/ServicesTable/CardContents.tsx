@@ -2,8 +2,8 @@ import { InfoCardCopyRow, InfoCardSection } from 'components/InfoCard';
 import i18n from 'i18n';
 import { Service } from 'types';
 
-import { ReactComponent as ReferencedServicesIcon } from '../../static/icons/referenced_services.svg';
-import { ReactComponent as ReferencingServicesIcon } from '../../static/icons/referencing_services.svg';
+import ReferencedServicesIcon from '../../static/icons/referenced_services.svg?react';
+import ReferencingServicesIcon from '../../static/icons/referencing_services.svg?react';
 
 export const ServiceInfoContent = ({ service }: { service: Service }) => (
   <>

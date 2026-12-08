@@ -1,4 +1,4 @@
-import JSONEditor from 'jsoneditor';
+import JSONEditor, { type JSONEditorOptions } from 'jsoneditor';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import 'jsoneditor/dist/jsoneditor.css';
@@ -16,7 +16,7 @@ interface ObjectEditorProps {
 
 const ObjectEditor: React.FC<ObjectEditorProps> = ({ onChange, data }) => {
   const { t, i18n } = useTranslation();
-  const jsonEditor = t('objectEditor', { returnObjects: true });
+  const jsonEditor = t('objectEditor', { returnObjects: true }) as NonNullable<JSONEditorOptions['languages']>[string];
   const editorRef = useRef<HTMLDivElement>(null);
   const jsonEditorRef = useRef<JSONEditor | null>(null);
   const [hoveredElement, setHoveredElement] = useState<Element | null>(null);

@@ -1,5 +1,5 @@
 import * as RadixPopover from '@radix-ui/react-popover';
-import React, { FC, PropsWithChildren, ReactNode } from 'react';
+import { FC, PropsWithChildren, ReactNode } from 'react';
 
 import './Popover.scss';
 

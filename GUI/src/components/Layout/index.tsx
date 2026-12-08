@@ -1,6 +1,6 @@
 import { Header, useMenuCountConf } from '@buerokratt-ria/header';
 import { MainNavigation } from '@buerokratt-ria/menu';
-import React, { FC, PropsWithChildren, ReactNode } from 'react';
+import { FC, PropsWithChildren, ReactNode } from 'react';
 import { Outlet } from 'react-router-dom';
 import useToastStore from 'store/toasts.store';
 

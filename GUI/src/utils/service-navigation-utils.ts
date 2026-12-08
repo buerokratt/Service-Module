@@ -19,6 +19,6 @@ export const navigateToService = (serviceId: string, navigate: NavigateFunction)
     useServiceStore.getState().handleProgrammaticNavigation(target);
   } else {
     useServiceStore.getState().resetState();
-    navigate(target);
+    void navigate(target);
   }
 };

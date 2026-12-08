@@ -26,7 +26,7 @@ const mockDestroy = vi.fn();
 let onChangeCallback: (() => void) | undefined;
 
 vi.mock('jsoneditor', () => {
-  const mockJSONEditorConstructor = vi.fn().mockImplementation((_: HTMLElement, options: any) => {
+  const mockJSONEditorConstructor = vi.fn(function (_: HTMLElement, options: any) {
     if (options?.onChange) {
       onChangeCallback = options.onChange;
     }

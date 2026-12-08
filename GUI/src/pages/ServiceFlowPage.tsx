@@ -79,11 +79,11 @@ const ServiceFlowPage: FC = () => {
             handleProgrammaticNavigation(ROUTES.OVERVIEW_ROUTE);
           } else {
             useServiceStore.getState().resetState();
-            navigate(ROUTES.OVERVIEW_ROUTE, { replace: true });
+            void navigate(ROUTES.OVERVIEW_ROUTE, { replace: true });
           }
         }}
         continueOnClick={() => {
-          navigate(ROUTES.OVERVIEW_ROUTE, { replace: true });
+          void navigate(ROUTES.OVERVIEW_ROUTE, { replace: true });
           useServiceStore.getState().resetState();
         }}
         saveOnClick={async () => {
@@ -95,7 +95,7 @@ const ServiceFlowPage: FC = () => {
             const serviceResponse = await useServiceStore.getState().loadService(serviceId);
             if (serviceResponse) {
               useServiceListStore.getState().setSelectedService(serviceResponse?.data);
-              navigate(ROUTES.replaceWithId(ROUTES.EDITSERVICE_ROUTE, serviceId));
+              void navigate(ROUTES.replaceWithId(ROUTES.EDITSERVICE_ROUTE, serviceId));
             }
           }
         }}

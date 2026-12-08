@@ -1,5 +1,5 @@
 import * as RadixDialog from '@radix-ui/react-dialog';
-import React, { Children, FC, PropsWithChildren, ReactNode } from 'react';
+import { Children, FC, PropsWithChildren, ReactNode } from 'react';
 
 import { Track } from '..';
 import './Modal.scss';
