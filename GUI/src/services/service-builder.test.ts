@@ -520,6 +520,7 @@ describe('saveFlow', () => {
     discoverable: false,
     serviceId: '1',
     isNewService: true,
+    status: 'ready' as const,
   });
 
   it('calls onSuccess when the service is saved', async () => {

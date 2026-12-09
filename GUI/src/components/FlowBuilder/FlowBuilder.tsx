@@ -1,4 +1,16 @@
-import { Background, ColorMode, Controls, Edge, MiniMap, Node, Panel, ReactFlow, useReactFlow } from '@xyflow/react';
+import {
+  Background,
+  ColorMode,
+  Connection,
+  Controls,
+  Edge,
+  MiniMap,
+  Node,
+  Panel,
+  ReactFlow,
+  ReactFlowInstance,
+  useReactFlow,
+} from '@xyflow/react';
 import { Button, Icon, Modal, Switch, ThemeToggle, Tooltip, Track } from 'components';
 import Chat from 'components/chat/chat';
 import CopyPasteControls from 'components/Flow/Controls/CopyPasteControls';
@@ -13,7 +25,7 @@ import useLayout from 'hooks/flow/useLayout';
 import useMcqConnect from 'hooks/flow/useMcqConnect';
 import { useNodeHighlight } from 'hooks/flow/useNodeHighlight';
 import { useOnNodesDelete } from 'hooks/flow/useOnNodeDelete';
-import { ChangeEventHandler, FC, useCallback, useEffect, useState } from 'react';
+import { FC, useCallback, useEffect, useState } from 'react';
 import '@xyflow/react/dist/style.css';
 import { useTranslation } from 'react-i18next';
 import { MdCenterFocusStrong, MdOutlineCenterFocusStrong } from 'react-icons/md';
@@ -65,7 +77,7 @@ const FlowBuilder: FC<FlowBuilderProps> = ({ nodes, edges }) => {
   const { displayNodes, displayEdges, handleNodeClick, handlePaneClick } = useNodeHighlight(nodes, edges);
 
   const onConnect = useCallback(
-    (connection: { source?: string | null; target?: string | null; sourceHandle?: string | null }) => {
+    (connection: Connection) => {
       if (handleConnect(connection)) return;
 
       const nodes = getNodes();
@@ -85,10 +97,6 @@ const FlowBuilder: FC<FlowBuilderProps> = ({ nodes, edges }) => {
   );
 
   const zIndexStyle = { zIndex: 20 };
-
-  const onChange: ChangeEventHandler<HTMLSelectElement> = (evt) => {
-    setColorMode(evt.target.value as ColorMode);
-  };
 
   const onSelectionChange = useCallback(
     ({ nodes: selectedNodes }: { nodes: Node[] }) => {
@@ -144,7 +152,7 @@ const FlowBuilder: FC<FlowBuilderProps> = ({ nodes, edges }) => {
         nodeTypes={nodeTypes}
         edgeTypes={edgeTypes}
         onInit={async (instance) => {
-          setReactFlowInstance(instance);
+          setReactFlowInstance(instance as ReactFlowInstance);
           useNewServiceStore.getState().loadEndpointsResponseVariables();
           await fitView({ duration: 200, padding: 5 });
         }}
@@ -184,7 +192,7 @@ const FlowBuilder: FC<FlowBuilderProps> = ({ nodes, edges }) => {
         <Panel position="top-right" style={{ zIndex: 20, marginRight: '30px' }}>
           <Track gap={10} direction="vertical" align="right">
             <LassoSelectionControls isLassoActive={isLassoActive} onToggleLasso={handleToggleLasso} />
-            <ThemeToggle onChange={onChange} />
+            <ThemeToggle onChange={(theme) => setColorMode(theme as ColorMode)} />
             <Tooltip content={t('serviceFlow.orientationTooltip')}>
               <Button onClick={toggleOrientation} size="s" style={{ backgroundColor: '#005aa3', height: '36px' }}>
                 <img

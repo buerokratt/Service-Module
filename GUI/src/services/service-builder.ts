@@ -1134,7 +1134,7 @@ function handleDynamicChoices(
   });
 }
 
-const getTemplate = (node: Node, stepName: string, nextStep?: string) => {
+const getTemplate = (node: Node<NodeDataProps>, stepName: string, nextStep?: string) => {
   const data = getTemplateDataFromNode(node);
 
   return {
@@ -1146,7 +1146,9 @@ const getTemplate = (node: Node, stepName: string, nextStep?: string) => {
   };
 };
 
-const getTemplateDataFromNode = (node: Node): { templateName: string; body?: any; resultName?: string } | undefined => {
+const getTemplateDataFromNode = (
+  node: Node<NodeDataProps>,
+): { templateName: string; body?: any; resultName?: string } | undefined => {
   if (node.data.stepType === StepType.Auth) {
     return {
       templateName: '[#SERVICE_PROJECT_LAYER]/tara',

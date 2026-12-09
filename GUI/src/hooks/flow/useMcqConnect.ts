@@ -1,4 +1,4 @@
-import { Connection, useReactFlow } from '@xyflow/react';
+import { Connection, Edge, useReactFlow } from '@xyflow/react';
 import { useCallback, useState } from 'react';
 import useServiceStore from 'store/new-services.store';
 import { StepType } from 'types';
@@ -157,7 +157,7 @@ function useMcqConnect() {
   }, []);
 
   const isValidConnection = useCallback(
-    (connection: Connection) => {
+    (connection: Edge | Connection) => {
       if (connection.source === connection.target) return false;
 
       const sourceNode = connection.source ? getNode(connection.source) : undefined;

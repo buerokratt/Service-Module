@@ -29,7 +29,6 @@ const ApiContent: FC<ApiContentProps> = ({ node, endpoint, onEndpointChange }) =
       {endpointCopy && (
         <ApiEndpointCard
           endpoint={endpointCopy}
-          showCommonSwitch={false}
           onNameChange={(name) => {
             endpointCopy.name = name;
           }}

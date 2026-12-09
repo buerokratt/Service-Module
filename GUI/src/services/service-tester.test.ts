@@ -718,7 +718,7 @@ describe('executeServiceTest', () => {
     const headerValue = 'test-header';
     const state = ServiceState.Active;
     const name = 'test-service';
-    const input = 'test-input';
+    const input = ['test-input'];
     const nonce = 'test-nonce';
 
     await executeServiceTest(headerValue, state, name, input, nonce);
@@ -733,7 +733,7 @@ describe('executeServiceTest', () => {
     const headerValue = 'test-header';
     const state = ServiceState.Active;
     const name = 'test-service';
-    const input = 'test-input';
+    const input = ['test-input'];
     const nonce = 'test-nonce';
 
     await executeServiceTest(headerValue, state, name, input, nonce);
@@ -745,7 +745,7 @@ describe('executeServiceTest', () => {
     const headerValue = 'test-header';
     const state = ServiceState.Active;
     const name = 'test-service';
-    const input = 'test-input';
+    const input = ['test-input'];
     const nonce = 'test-nonce';
     const expectedEndpoint = '/test-endpoint';
 
@@ -758,7 +758,7 @@ describe('executeServiceTest', () => {
     const headerValue = 'test-header';
     const state = ServiceState.Active;
     const name = 'test-service';
-    const input = 'test-input';
+    const input = ['test-input'];
     const nonce = 'test-nonce';
     const expectedResponse = { success: true, data: 'test-data' };
 
@@ -1262,7 +1262,7 @@ describe('executeService', () => {
   it('should call api.post with correct parameters', async () => {
     const state = ServiceState.Active;
     const name = 'test-service';
-    const input = 'test-input';
+    const input = ['test-input'];
     const nonce = 'test-nonce';
 
     await executeService(state, name, input, nonce);
