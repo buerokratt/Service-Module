@@ -11,9 +11,25 @@ export default ({ mode }: { mode: string }) => {
 
   return defineConfig({
     envPrefix: 'REACT_APP_',
-    plugins: [react(), tsconfigPaths(), svgr()],
+    plugins: [
+      react(),
+      tsconfigPaths(),
+      svgr(),
+      // TODO: Remove after @buerokratt-ria packages migrate their SVG imports to ?react.
+      svgr({
+        include: '**/node_modules/@buerokratt-ria/**/*.svg',
+        svgrOptions: { exportType: 'named' },
+      }),
+    ],
     optimizeDeps: {
       include: ['howler'],
+    },
+    css: {
+      preprocessorOptions: {
+        scss: {
+          loadPaths: [path.resolve(__dirname)],
+        },
+      },
     },
     base: '/services',
     define: {

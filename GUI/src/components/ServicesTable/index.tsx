@@ -264,7 +264,7 @@ const ServicesTable: FC = () => {
   const dependencyHandlers = useMemo(
     () => ({
       onOpen: (dependency: ServiceDependency) => {
-        navigate(ROUTES.replaceWithId(ROUTES.EDITSERVICE_ROUTE, dependency.serviceId));
+        void navigate(ROUTES.replaceWithId(ROUTES.EDITSERVICE_ROUTE, dependency.serviceId));
       },
       onLocate: (dependency: ServiceDependency) => {
         void locateService(dependency.serviceId);
@@ -386,7 +386,7 @@ const ServicesTable: FC = () => {
           onConfirm={() => void confirmDraft()}
           onOpenService={(serviceId) => {
             setDraftConfirmation(null);
-            navigate(ROUTES.replaceWithId(ROUTES.EDITSERVICE_ROUTE, serviceId));
+            void navigate(ROUTES.replaceWithId(ROUTES.EDITSERVICE_ROUTE, serviceId));
           }}
         />
       )}
@@ -421,7 +421,7 @@ const ServicesTable: FC = () => {
                       className="activation-blockers-list__item"
                       onClick={() => {
                         setActivationBlockers(null);
-                        navigate(ROUTES.replaceWithId(ROUTES.EDITSERVICE_ROUTE, blocker.serviceId));
+                        void navigate(ROUTES.replaceWithId(ROUTES.EDITSERVICE_ROUTE, blocker.serviceId));
                       }}
                     >
                       {content}

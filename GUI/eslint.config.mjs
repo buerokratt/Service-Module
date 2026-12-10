@@ -91,6 +91,9 @@ export default [
       // TypeScript provides better type checking than PropTypes
       'react/prop-types': 'off',
       ...sonarjs.configs.recommended.rules,
+      // Temporarily preserve the pre-SonarJS 4 lint baseline while we assess the new test rules.
+      'sonarjs/parameterized-tests': 'off',
+      'sonarjs/prefer-specific-assertions': 'off',
       // SonarCloud does not seem to support Vitest
       'sonarjs/assertions-in-tests': 'off',
       // Causes issues and forces to use unknown instead of more specific types

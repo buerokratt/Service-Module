@@ -1,4 +1,4 @@
-import React, { FC, HTMLAttributes, PropsWithChildren } from 'react';
+import { FC, HTMLAttributes, PropsWithChildren } from 'react';
 
 type TrackProps = HTMLAttributes<HTMLDivElement> & {
   gap?: number;

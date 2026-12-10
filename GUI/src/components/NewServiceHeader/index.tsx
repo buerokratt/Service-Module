@@ -1,6 +1,6 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { t } from 'i18next';
-import React, { FC, useEffect, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { CgChevronDown, CgChevronUp } from 'react-icons/cg';
 import { FaGear } from 'react-icons/fa6';
 import { TiArrowLeft } from 'react-icons/ti';
@@ -248,7 +248,7 @@ const NewServiceHeader: FC<NewServiceHeaderProps> = ({ backOnClick, continueOnCl
                     type: selectedService?.type,
                   })
                   .then(() => {
-                    navigate(ROUTES.OVERVIEW_ROUTE, { replace: true });
+                    void navigate(ROUTES.OVERVIEW_ROUTE, { replace: true });
                     useServiceStore.getState().resetState();
                     setIsDeleting(false);
                   })

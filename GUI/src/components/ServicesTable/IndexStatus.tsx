@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { MdCheck, MdClose } from 'react-icons/md';
 import { ServiceIndexStatus } from 'types/service';
 
-import { ReactComponent as RefreshIcon } from '../../static/icons/referesh.svg';
+import RefreshIcon from '../../static/icons/referesh.svg?react';
 import Tooltip from '../Tooltip';
 
 type IndexStatusProps = {

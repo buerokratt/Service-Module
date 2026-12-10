@@ -1,4 +1,4 @@
-FROM node:22.18.0-alpine AS image
+FROM node:24.24.0-alpine AS image
 WORKDIR /app
 COPY ./package.json ./package-lock.json ./
 ENV PORT=3006
@@ -9,7 +9,7 @@ COPY . .
 RUN ./node_modules/.bin/vite build
 VOLUME /app
 
-FROM nginx:1.25.4-alpine AS web
+FROM nginx:1.30.8-alpine AS web
 COPY ./nginx/http-nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build ./app/build/assets /usr/share/nginx/html/service-module/services/assets
 COPY --from=build ./app/build/index.html /usr/share/nginx/html/service-module

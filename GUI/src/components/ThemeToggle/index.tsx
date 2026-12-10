@@ -2,7 +2,11 @@ import { SetStateAction, useEffect, useState } from 'react';
 import { FaMoon, FaSun } from 'react-icons/fa';
 import './ThemeToggle.scss';
 
-export default function ThemeToggle({ onChange }) {
+type ThemeToggleProps = {
+  readonly onChange?: (theme: string) => void;
+};
+
+export default function ThemeToggle({ onChange }: ThemeToggleProps) {
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('color-theme') || 'light';
   });
@@ -10,7 +14,7 @@ export default function ThemeToggle({ onChange }) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem('color-theme', theme);
-    if (onChange) onChange({ target: { value: theme } });
+    onChange?.(theme);
   }, [theme, onChange]);
 
   useEffect(() => {

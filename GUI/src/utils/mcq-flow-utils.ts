@@ -11,8 +11,13 @@ export type McqEmptyBranch = {
   readonly handleIndex: number;
 };
 
-export const getMcqButtons = (mcqNode: Node): MultiChoiceQuestionButton[] =>
-  mcqNode.data?.multiChoiceQuestion?.buttons ?? [];
+export const getMcqButtons = (mcqNode: Node): MultiChoiceQuestionButton[] => {
+  const multiChoiceQuestion = mcqNode.data?.multiChoiceQuestion;
+  if (!multiChoiceQuestion || typeof multiChoiceQuestion !== 'object') return [];
+
+  const buttons = (multiChoiceQuestion as { buttons?: MultiChoiceQuestionButton[] }).buttons;
+  return Array.isArray(buttons) ? buttons : [];
+};
 
 export const getEmptyMcqBranches = (mcqNodeId: string, nodes: Node[], edges: Edge[]): McqEmptyBranch[] => {
   const mcqNode = nodes.find((n) => n.id === mcqNodeId);

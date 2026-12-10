@@ -7,6 +7,7 @@ export type EndpointData = {
   fileName?: string;
   type?: EndpointType;
   isNew?: boolean;
+  isCommon?: boolean;
   hasTestEnv?: boolean;
   serviceId?: string;
   description?: string;

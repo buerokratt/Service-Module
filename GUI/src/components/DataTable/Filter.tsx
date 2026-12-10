@@ -1,5 +1,5 @@
 import { Column, Table } from '@tanstack/react-table';
-import React, { FC, MouseEvent, useState } from 'react';
+import { FC, MouseEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MdOutlineSearch } from 'react-icons/md';
 

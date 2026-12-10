@@ -1,6 +1,6 @@
 import * as RadixToast from '@radix-ui/react-toast';
 import clsx from 'clsx';
-import React, { FC, useState } from 'react';
+import { FC, useState } from 'react';
 import { MdCheck, MdFlag, MdInfo, MdOutlineClose, MdWarning } from 'react-icons/md';
 
 import { Icon } from '../../components';

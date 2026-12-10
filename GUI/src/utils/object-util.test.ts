@@ -60,7 +60,7 @@ describe('Object Utils', () => {
 
       expect(searchForProperty(data, 'prop1')).toBe('prop1');
       expect(searchForProperty(data, 'prop2')).toBe('prop2');
-      expect(searchForProperty(data, 'nonexistent')).toBe(null);
+      expect(searchForProperty(data, 'nonexistent')).toBeNull();
     });
 
     it('should find properties in nested objects', () => {
@@ -99,17 +99,17 @@ describe('Object Utils', () => {
     });
 
     it('should handle empty and invalid data', () => {
-      expect(searchForProperty(null, 'prop')).toBe(null);
-      expect(searchForProperty(undefined, 'prop')).toBe(null);
-      expect(searchForProperty('string', 'prop')).toBe(null);
-      expect(searchForProperty(42, 'prop')).toBe(null);
+      expect(searchForProperty(null, 'prop')).toBeNull();
+      expect(searchForProperty(undefined, 'prop')).toBeNull();
+      expect(searchForProperty('string', 'prop')).toBeNull();
+      expect(searchForProperty(42, 'prop')).toBeNull();
     });
 
     it('should handle empty currentPath correctly', () => {
       const data = { prop: 'value' };
 
       expect(searchForProperty(data, 'prop')).toBe('prop');
-      expect(searchForProperty(data, 'nonexistent')).toBe(null);
+      expect(searchForProperty(data, 'nonexistent')).toBeNull();
     });
 
     it('should handle nested arrays correctly', () => {
@@ -183,7 +183,7 @@ describe('Object Utils', () => {
 
       expect(searchForValue(data, 'hello')).toBe('prop1');
       expect(searchForValue(data, 'world')).toBe('prop2');
-      expect(searchForValue(data, 'nonexistent')).toBe(null);
+      expect(searchForValue(data, 'nonexistent')).toBeNull();
     });
 
     it('should find number values in objects', () => {
@@ -192,7 +192,7 @@ describe('Object Utils', () => {
       expect(searchForValue(data, '42')).toBe('count');
       expect(searchForValue(data, '19.99')).toBe('price');
       expect(searchForValue(data, '0')).toBe('zero');
-      expect(searchForValue(data, '100')).toBe(null);
+      expect(searchForValue(data, '100')).toBeNull();
     });
 
     it('should find boolean values in objects', () => {
@@ -218,7 +218,7 @@ describe('Object Utils', () => {
       expect(searchForValue(data, 'apple')).toBe('[0]');
       expect(searchForValue(data, 'banana')).toBe('[1]');
       expect(searchForValue(data, 'cherry')).toBe('[2]');
-      expect(searchForValue(data, 'orange')).toBe(null);
+      expect(searchForValue(data, 'orange')).toBeNull();
     });
 
     it('should find values in nested objects', () => {

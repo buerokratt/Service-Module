@@ -3,8 +3,8 @@ import { FC, MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MdOutlineWarningAmber } from 'react-icons/md';
 
-import { ReactComponent as ReferencedServicesIcon } from '../../static/icons/referenced_services.svg';
-import { ReactComponent as ReferencingServicesIcon } from '../../static/icons/referencing_services.svg';
+import ReferencedServicesIcon from '../../static/icons/referenced_services.svg?react';
+import ReferencingServicesIcon from '../../static/icons/referencing_services.svg?react';
 import InfoCard, { InfoCardSection } from '../InfoCard';
 
 type DependencyCountsProps = {
